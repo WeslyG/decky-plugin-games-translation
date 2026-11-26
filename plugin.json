@@ -1,0 +1,10 @@
+{
+  "name": "Game Voiceovers",
+  "author": "WeslyG",
+  "flags": [],
+  "api_version": 1,
+  "publish": {
+    "tags": ["localization", "audio"],
+    "description": "Install and remove versioned game voiceovers."
+  }
+}
