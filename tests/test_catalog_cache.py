@@ -11,7 +11,12 @@ from threading import Thread
 from unittest.mock import MagicMock, Mock, patch
 from urllib.error import HTTPError
 
-from catalog_store import CatalogRefresh, RemoteCatalog, fetch_catalog, remote_source
+from backend.catalog_store import (
+    CatalogRefresh,
+    RemoteCatalog,
+    fetch_catalog,
+    remote_source,
+)
 
 
 def snapshot(label="Ждёт исходник"):
@@ -35,7 +40,7 @@ class CatalogCacheTests(unittest.TestCase):
         self.policy = CatalogRefresh(interval=60, jitter=0, startup_jitter=0, retry_base=10, retry_max=40)
 
     def patch(self, name, **kwargs):
-        mock = patch(f"catalog_store.{name}", **kwargs)
+        mock = patch(f"backend.catalog_store.{name}", **kwargs)
         self.addCleanup(mock.stop)
         return mock.start()
 
@@ -179,7 +184,7 @@ class CatalogHttpTests(unittest.TestCase):
             thread.start()
             try:
                 url = f"http://127.0.0.1:{server.server_port}/catalog.json"
-                with patch("catalog_store.https", side_effect=lambda value: value):
+                with patch("backend.catalog_store.https", side_effect=lambda value: value):
                     data, validators = fetch_catalog(url, {})
                     cached, _ = fetch_catalog(url, validators)
             finally:
@@ -195,7 +200,7 @@ class CatalogHttpTests(unittest.TestCase):
         headers["ETag"] = '"latest"'
         body = BytesIO()
         opener.open.side_effect = HTTPError("https://example.test", 304, "Not Modified", headers, body)
-        with patch("catalog_store.build_opener", return_value=opener):
+        with patch("backend.catalog_store.build_opener", return_value=opener):
             result = fetch_catalog("https://example.test", {"ETag": '"latest"', "Last-Modified": "yesterday"})
         request = opener.open.call_args.args[0]
         self.assertEqual(request.get_header("If-none-match"), '"latest"')
@@ -210,8 +215,8 @@ class CatalogHttpTests(unittest.TestCase):
         opener.open.return_value.__enter__.return_value = response = Mock(status=200)
         response.headers = {"Content-Encoding": "gzip"}
         response.read.return_value = payload
-        with patch("catalog_store.build_opener", return_value=opener):
+        with patch("backend.catalog_store.build_opener", return_value=opener):
             self.assertEqual(fetch_catalog("https://example.test", {})[0], snapshot())
-            with patch("catalog_store.CATALOG_LIMIT", len(payload)):
+            with patch("backend.catalog_store.CATALOG_LIMIT", len(payload)):
                 with self.assertRaises(ValueError):
                     fetch_catalog("https://example.test", {})

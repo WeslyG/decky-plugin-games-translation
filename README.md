@@ -4,6 +4,12 @@
 
 [Сайт проекта](https://weslyg.github.io/decky-plugin-games-translation/) · [Прогресс](https://weslyg.github.io/decky-plugin-games-translation/progress/)
 
+## Структура
+
+- `main.py` — точка входа Decky Loader.
+- `backend/` — установка, откат, загрузки и подключение внешнего каталога.
+- `src/` — интерфейс плагина.
+
 ## Сборка
 
 ```sh

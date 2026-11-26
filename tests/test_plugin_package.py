@@ -22,7 +22,7 @@ class PluginPackageTests(unittest.TestCase):
     def test_plugin_build_has_no_implicit_web_or_catalog_input(self):
         with TemporaryDirectory() as temporary, self.package(Path(temporary)) as archive:
             names = archive.namelist()
-            self.assertIn("decky-game-voiceovers/archive_contract.py", names)
+            self.assertIn("decky-game-voiceovers/backend/archive_contract.py", names)
             self.assertIn("decky-game-voiceovers/dist/index.js", names)
             self.assertNotIn("decky-game-voiceovers/catalog.json", names)
             self.assertNotIn("decky-game-voiceovers/steam-editions.json", names)

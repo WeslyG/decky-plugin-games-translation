@@ -7,8 +7,8 @@ from types import ModuleType
 from unittest.mock import Mock, patch
 
 with patch.dict(sys.modules, {"decky": ModuleType("decky")}):
-    import catalog_store
     import main
+    from backend import catalog_store
 
 
 class LibraryMenuTests(unittest.TestCase):

@@ -11,8 +11,8 @@ from types import SimpleNamespace
 from unittest.mock import patch
 from urllib.parse import urlsplit
 
-from downloads import Cancelled, DownloadError, DownloadJob
-from voiceovers import get_archive
+from backend.downloads import Cancelled, DownloadError, DownloadJob
+from backend.voiceovers import get_archive
 
 PAYLOAD = bytes(range(256)) * 8192
 
@@ -68,7 +68,7 @@ class DownloadTests(unittest.TestCase):
         self.addCleanup(self.server.shutdown)
         self.base = f"http://127.0.0.1:{self.server.server_port}"
         # Only the test transport is cleartext and all test addresses are on loopback.
-        self.enterContext(patch("downloads.https", side_effect=lambda url: url if url.startswith(self.base + "/") else None))
+        self.enterContext(patch("backend.downloads.https", side_effect=lambda url: url if url.startswith(self.base + "/") else None))
 
     def download(self, *paths):
         package = {
@@ -144,7 +144,7 @@ class DownloadTests(unittest.TestCase):
             archive(handler, requested_range)
 
         self.server.routes["/zip"] = slow_header
-        with patch("downloads.TIMEOUT", 0.15):
+        with patch("backend.downloads.TIMEOUT", 0.15):
             self.download("/zip")
         self.assertEqual(self.destination.read_bytes(), PAYLOAD)
         self.assertIn("слишком долго", self.events())
@@ -196,7 +196,7 @@ class DownloadTests(unittest.TestCase):
 
     def test_no_space_does_not_retry_or_write(self):
         self.server.routes["/zip"] = archive
-        with patch("downloads.shutil.disk_usage", return_value=SimpleNamespace(free=0)):
+        with patch("backend.downloads.shutil.disk_usage", return_value=SimpleNamespace(free=0)):
             with self.assertRaisesRegex(OSError, "места"):
                 self.download("/zip")
         self.assertEqual(len(self.server.requests), 1)

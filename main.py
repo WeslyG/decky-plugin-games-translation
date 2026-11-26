@@ -12,9 +12,9 @@ import decky
 PLUGIN_ROOT = Path(__file__).resolve().parent
 # Decky loads main.py by path, outside the usual package import.
 sys.path.insert(0, str(PLUGIN_ROOT))
-from catalog_store import load_library  # noqa: E402
-from downloads import TERMINAL, Cancelled, DownloadJob  # noqa: E402
-from voiceovers import (  # noqa: E402
+from backend.catalog_store import load_library  # noqa: E402
+from backend.downloads import TERMINAL, Cancelled, DownloadJob  # noqa: E402
+from backend.voiceovers import (  # noqa: E402
     Installer,
     archive_spec,
     get_archive,
