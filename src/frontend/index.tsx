@@ -1,7 +1,7 @@
 import { definePlugin, routerHook } from "@decky/api";
 import { PanelSection, PanelSectionRow, staticClasses } from "@decky/ui";
 import React, { useEffect } from "react";
-import { LuMic2 } from "react-icons/lu";
+import { LuMicVocal } from "react-icons/lu";
 import { closeLibraryDialog, LibraryVoiceovers } from "./LibraryVoiceovers";
 import { closeRemovalDialog, InstalledVoiceover } from "./VoiceoverControls";
 import { StoragePanel } from "./StoragePanel";
@@ -37,7 +37,7 @@ export default definePlugin(() => {
     name: "Game Voiceovers",
     titleView: <div className={staticClasses.Title}>Озвучки игр</div>,
     content: <Content />,
-    icon: <LuMic2 />,
+    icon: <LuMicVocal />,
     onDismount: () => {
       closeLibraryDialog();
       closeRemovalDialog();

@@ -1,6 +1,6 @@
 import { ButtonItem, ConfirmModal, DialogButton, DropdownItem, PanelSectionRow, showModal } from "@decky/ui";
 import React, { useState } from "react";
-import { LuAlertCircle } from "react-icons/lu";
+import { LuCircleAlert } from "react-icons/lu";
 import {
   changeVoiceover, controlOperation, type Game, type InstalledStorage, isOperationActive, packageSize,
   transferProgress, type VoiceoverOperation, useVoiceovers,
@@ -276,7 +276,7 @@ export function VoiceoverControls({ game }: { game: Game }) {
             background: "rgba(221, 171, 70, .13)", border: "1px solid rgba(221, 171, 70, .38)",
             color: "#f3d694", fontSize: 14, fontWeight: 500,
           }}>
-            <LuAlertCircle aria-hidden="true" size={17} style={{ flexShrink: 0 }} />
+            <LuCircleAlert aria-hidden="true" size={17} style={{ flexShrink: 0 }} />
             Сначала установите игру в Steam.
           </div>
         </PanelSectionRow>
