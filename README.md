@@ -2,7 +2,7 @@
 
 **Русские озвучки для Steam Deck и Bazzite.** Плагин Decky Loader добавляет кнопку озвучки на страницу игры в библиотеке Steam. Там можно посмотреть студию, версию и размер пакета, выбрать доступный вариант и начать установку.
 
-[Сайт проекта](https://weslyg.github.io/decky-plugin-games-translation/) · [Прогресс по играм и студиям](https://weslyg.github.io/decky-plugin-games-translation/progress/)
+[Лендинг Game Voiceovers](https://weslyg.github.io/decky-plugin-games-translation/) · [Статусы игр и прогресс студий](https://weslyg.github.io/decky-plugin-games-translation/progress/)
 
 ![Статус установленной озвучки на странице игры](screenshots/05-library-installed.png)
 
