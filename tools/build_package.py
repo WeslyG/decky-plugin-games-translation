@@ -7,9 +7,9 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from backend.archive_contract import atomic_file, validate_https_url  # noqa: E402
+from src.backend.archive_contract import atomic_file, validate_https_url  # noqa: E402
 
-FILES = ("main.py", "backend/__init__.py", "backend/voiceovers.py", "backend/voiceover_storage.py", "backend/downloads.py", "backend/archive_contract.py", "backend/catalog_store.py",
+FILES = ("main.py", "src/__init__.py", "src/backend/__init__.py", "src/backend/voiceovers.py", "src/backend/voiceover_storage.py", "src/backend/downloads.py", "src/backend/archive_contract.py", "src/backend/catalog_store.py",
          "plugin.json", "package.json", "LICENSE")
 PLUGIN = "decky-game-voiceovers/"
 

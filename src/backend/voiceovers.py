@@ -13,7 +13,7 @@ from pathlib import Path, PurePosixPath
 from uuid import uuid4
 from zipfile import ZipFile
 
-from backend.archive_contract import (
+from src.backend.archive_contract import (
     BLOCK,
     MAX_BYTES,
     append_sizes_spec,
@@ -26,8 +26,8 @@ from backend.archive_contract import (
     validate_payload_name,
     write_state,
 )
-from backend.downloads import DownloadJob, fetch_archive
-from backend.voiceover_storage import (
+from src.backend.downloads import DownloadJob, fetch_archive
+from src.backend.voiceover_storage import (
     DOWNLOAD,
     PARTIAL_TTL,
     STATE_TEMP,

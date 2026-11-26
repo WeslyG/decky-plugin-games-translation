@@ -8,7 +8,7 @@ import replace from "@rollup/plugin-replace";
 import externalGlobals from "rollup-plugin-external-globals";
 
 const manifest = JSON.parse(readFileSync("plugin.json", "utf8"));
-const sourceDir = resolve("src");
+const sourceDir = resolve("src/frontend");
 const emitDir = resolve(".build");
 const require = createRequire(import.meta.url);
 const tsc = join(dirname(require.resolve("typescript/package.json")), "bin", "tsc");
@@ -39,7 +39,7 @@ const typescript = {
 };
 
 export default {
-  input: "src/index.tsx",
+  input: "src/frontend/index.tsx",
   context: "window",
   external: ["react", "react-dom", "@decky/ui"],
   plugins: [

@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from uuid import uuid4
 
-from backend.archive_contract import validate_https_url
+from src.backend.archive_contract import validate_https_url
 
 CHUNK = 128 * 1024
 TIMEOUT = 10

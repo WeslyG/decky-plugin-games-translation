@@ -15,13 +15,13 @@ from urllib.error import HTTPError
 from urllib.request import Request, build_opener
 from zlib import error as CompressionError
 
-from backend.archive_contract import (
+from src.backend.archive_contract import (
     append_sizes_spec,
     archive_spec,
     numbered_patch_spec,
     write_state,
 )
-from backend.downloads import HTTPSRedirect, https, retry_after
+from src.backend.downloads import HTTPSRedirect, https, retry_after
 
 CATALOG_LIMIT = 4 * 1024 * 1024
 CATALOG_ERRORS = (OSError, HTTPException, EOFError, CompressionError, ValueError, TypeError, AttributeError, KeyError)

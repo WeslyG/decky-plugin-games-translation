@@ -12,7 +12,7 @@ from unittest.mock import Mock, patch
 from urllib.error import HTTPError
 from zipfile import ZipFile
 
-from backend.voiceovers import (
+from src.backend.voiceovers import (
     Installer,
     allocated_size,
     bounded_copy,
@@ -147,7 +147,7 @@ class VoiceoverTest(unittest.TestCase):
         trash = self.installer.root / (".discard-" + "1" * 32)
         trash.mkdir(parents=True)
         (trash / "left.dat").write_bytes(b"leftover")
-        with patch("backend.voiceovers.shutil.rmtree", side_effect=PermissionError(errno.EACCES, "busy")):
+        with patch("src.backend.voiceovers.shutil.rmtree", side_effect=PermissionError(errno.EACCES, "busy")):
             self.installer.cleanup()
             restarted = Installer(self.installer.root, self.local)
             entry, = restarted.storage_report({})
@@ -175,7 +175,7 @@ import os
 import sys
 from pathlib import Path
 from unittest.mock import patch
-from backend.voiceovers import Installer
+from src.backend.voiceovers import Installer
 
 root = Path(sys.argv[1])
 source = root / "game/voice.dat"
@@ -189,7 +189,7 @@ def crash(stream, output, size):
     output.write(stream.read())
     output.flush()
     os._exit(91)
-with patch("backend.voiceovers.os.replace", side_effect=crossing), patch("backend.voiceovers.shutil.copyfileobj", side_effect=crash):
+with patch("src.backend.voiceovers.os.replace", side_effect=crossing), patch("src.backend.voiceovers.shutil.copyfileobj", side_effect=crash):
     Installer(root / "state", root / "archives").move(source, target, 0o644)
 """
         subprocess_result = subprocess.run(
@@ -207,9 +207,9 @@ with patch("backend.voiceovers.os.replace", side_effect=crossing), patch("backen
         self.assertEqual(self.original.read_bytes(), b"original sound")
 
     def test_enospc_during_copy_leaves_no_scratch_and_keeps_original(self):
-        from backend.voiceovers import copy_atomic
-        with patch("backend.voiceovers.move_atomic", side_effect=copy_atomic), patch(
-            "backend.voiceovers.shutil.copyfileobj", side_effect=OSError(errno.ENOSPC, "disk full"),
+        from src.backend.voiceovers import copy_atomic
+        with patch("src.backend.voiceovers.move_atomic", side_effect=copy_atomic), patch(
+            "src.backend.voiceovers.shutil.copyfileobj", side_effect=OSError(errno.ENOSPC, "disk full"),
         ):
             with self.assertRaises(OSError) as failure:
                 self.installer.move(self.original, self.game / "new.dat", 0o644)
@@ -301,7 +301,7 @@ with patch("backend.voiceovers.os.replace", side_effect=crossing), patch("backen
                 raise KeyboardInterrupt
             return bounded_copy(source, output, limit)
 
-        with patch("backend.voiceovers.bounded_copy", side_effect=copy_or_interrupt):
+        with patch("src.backend.voiceovers.bounded_copy", side_effect=copy_or_interrupt):
             with self.assertRaises(KeyboardInterrupt):
                 self.install(package)
         self.assertEqual(original.read_bytes(), b"originald")
@@ -336,7 +336,7 @@ with patch("backend.voiceovers.os.replace", side_effect=crossing), patch("backen
         original_inode = self.original.stat().st_ino
         package = self.package({"voice.dat": b"dub"})
         local_zip = self.archive.read_bytes()
-        with patch("backend.voiceovers.copy_atomic") as copy:
+        with patch("src.backend.voiceovers.copy_atomic") as copy:
             self.install(package)
             backup = self.root / "state/123/backup/voice.dat"
             self.assertEqual(backup.stat().st_ino, original_inode)
@@ -348,7 +348,7 @@ with patch("backend.voiceovers.os.replace", side_effect=crossing), patch("backen
         self.assertFalse((self.root / "state/123").exists())
 
     def test_cross_volume_move_copies_once_then_removes_source(self):
-        from backend.voiceovers import move_atomic
+        from src.backend.voiceovers import move_atomic
 
         target = self.root / "elsewhere/voice.dat"
         replace = os.replace
@@ -358,14 +358,14 @@ with patch("backend.voiceovers.os.replace", side_effect=crossing), patch("backen
                 raise OSError(errno.EXDEV, "Different volumes")
             replace(source, destination)
 
-        with patch("backend.voiceovers.os.replace", side_effect=fail_cross_volume):
+        with patch("src.backend.voiceovers.os.replace", side_effect=fail_cross_volume):
             move_atomic(self.original, target, 0o644)
         self.assertEqual(target.read_bytes(), b"original sound")
         self.assertFalse(self.original.exists())
         self.assertEqual(list(target.parent.iterdir()), [target])
 
     def test_interruption_after_moving_original_recovers_without_extra_backup(self):
-        from backend.voiceovers import move_atomic
+        from src.backend.voiceovers import move_atomic
 
         package = self.package({"voice.dat": b"dub"})
 
@@ -374,7 +374,7 @@ with patch("backend.voiceovers.os.replace", side_effect=crossing), patch("backen
                 raise KeyboardInterrupt()
             move_atomic(source, destination, mode)
 
-        with patch("backend.voiceovers.move_atomic", side_effect=interrupt), self.assertRaises(KeyboardInterrupt):
+        with patch("src.backend.voiceovers.move_atomic", side_effect=interrupt), self.assertRaises(KeyboardInterrupt):
             self.install(package)
         self.assertFalse(self.original.exists())
         self.installer.cleanup()
@@ -383,7 +383,7 @@ with patch("backend.voiceovers.os.replace", side_effect=crossing), patch("backen
         self.assertFalse((self.root / "state/123").exists())
 
     def test_cleanup_removes_known_tails_and_preserves_unjournaled_originals(self):
-        from backend.voiceovers import PARTIAL_TTL
+        from src.backend.voiceovers import PARTIAL_TTL
 
         state = self.root / "state"
         state.mkdir()
@@ -402,7 +402,7 @@ with patch("backend.voiceovers.os.replace", side_effect=crossing), patch("backen
         os.utime(stale, (0, 0))
         recent = spool / ("2" * 64 + ".part")
         recent.touch()
-        with patch("backend.voiceovers.time.time", return_value=recent.stat().st_mtime + PARTIAL_TTL - 1):
+        with patch("src.backend.voiceovers.time.time", return_value=recent.stat().st_mtime + PARTIAL_TTL - 1):
             notes = "\n".join(self.installer.cleanup())
         self.assertFalse(preparation.parent.exists())
         self.assertFalse(completed.exists())
@@ -430,7 +430,7 @@ with patch("backend.voiceovers.os.replace", side_effect=crossing), patch("backen
         self.install(self.package({"voice.dat": b"first", "first.dat": b"only in first"}))
         second = self.package({"voice.dat": b"second", "second.dat": b"only in second"})
         second["version"] = "1.2"
-        with patch("backend.voiceovers.copy_atomic") as copy:
+        with patch("src.backend.voiceovers.copy_atomic") as copy:
             self.installer.switch("123", self.game, "42", second, "1.1")
             copy.assert_not_called()
         self.assertEqual((self.root / "state/123/backup/voice.dat").stat().st_ino, original_inode)
@@ -462,9 +462,9 @@ with patch("backend.voiceovers.os.replace", side_effect=crossing), patch("backen
         retry = Message()
         retry["Retry-After"] = "0"
         destination = self.root / "download.zip"
-        from backend.downloads import DownloadJob
+        from src.backend.downloads import DownloadJob
         job = DownloadJob("123", "test/1.1", Mock())
-        with patch("backend.downloads.build_opener") as opener:
+        with patch("src.backend.downloads.build_opener") as opener:
             opener.return_value.open.side_effect = [
                 HTTPError(package["urls"][0], 429, "limit", retry, None),
                 HTTPError(package["urls"][0], 404, "gone", Message(), None),
@@ -500,7 +500,7 @@ with patch("backend.voiceovers.os.replace", side_effect=crossing), patch("backen
         self.assertEqual(self.original.read_bytes(), b"original sound")
 
     def test_interrupted_switch_between_file_moves_recovers_previous_variant(self):
-        from backend.voiceovers import move_atomic
+        from src.backend.voiceovers import move_atomic
 
         self.install(self.package({"voice.dat": b"first"}))
         second = self.package({"voice.dat": b"second"})
@@ -511,7 +511,7 @@ with patch("backend.voiceovers.os.replace", side_effect=crossing), patch("backen
                 raise KeyboardInterrupt()
             move_atomic(source, destination, mode)
 
-        with patch("backend.voiceovers.move_atomic", side_effect=interrupt), self.assertRaises(KeyboardInterrupt):
+        with patch("src.backend.voiceovers.move_atomic", side_effect=interrupt), self.assertRaises(KeyboardInterrupt):
             self.installer.switch("123", self.game, "42", second, "1.1")
         self.assertFalse(self.original.exists())
         self.assertTrue(self.installer.pending_switch("123"))
@@ -522,14 +522,14 @@ with patch("backend.voiceovers.os.replace", side_effect=crossing), patch("backen
 
     def test_failure_rolls_back_changes(self):
         package = self.package({"voice.dat": b"dub", "addon/track.dat": b"extra"})
-        from backend.voiceovers import move_atomic
+        from src.backend.voiceovers import move_atomic
 
         def fail_second_file(source, destination, mode):
             if destination == self.game / "addon/track.dat":
                 raise OSError("simulated write failure")
             move_atomic(source, destination, mode)
 
-        with patch("backend.voiceovers.move_atomic", side_effect=fail_second_file):
+        with patch("src.backend.voiceovers.move_atomic", side_effect=fail_second_file):
             with self.assertRaises(OSError):
                 self.install(package)
         self.assertEqual(self.original.read_bytes(), b"original sound")
@@ -537,14 +537,14 @@ with patch("backend.voiceovers.os.replace", side_effect=crossing), patch("backen
 
     def test_startup_interruption_is_recoverable(self):
         package = self.package({"voice.dat": b"dub", "addon/track.dat": b"extra"})
-        from backend.voiceovers import move_atomic
+        from src.backend.voiceovers import move_atomic
 
         def interrupt(source, destination, mode):
             if destination == self.game / "addon/track.dat":
                 raise KeyboardInterrupt
             move_atomic(source, destination, mode)
 
-        with patch("backend.voiceovers.move_atomic", side_effect=interrupt):
+        with patch("src.backend.voiceovers.move_atomic", side_effect=interrupt):
             with self.assertRaises(KeyboardInterrupt):
                 self.install(package)
         self.assertEqual(self.installer.read("123")["phase"], "installing")

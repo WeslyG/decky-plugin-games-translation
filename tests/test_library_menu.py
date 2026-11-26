@@ -8,7 +8,7 @@ from unittest.mock import Mock, patch
 
 with patch.dict(sys.modules, {"decky": ModuleType("decky")}):
     import main
-    from backend import catalog_store
+    from src.backend import catalog_store
 
 
 class LibraryMenuTests(unittest.TestCase):

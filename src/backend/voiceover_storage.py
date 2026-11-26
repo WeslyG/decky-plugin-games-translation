@@ -6,7 +6,7 @@ import stat
 from pathlib import Path
 from time import time
 
-from backend.archive_contract import safe_path, write_state
+from src.backend.archive_contract import safe_path, write_state
 
 APP_ID = re.compile(r"[1-9][0-9]{0,11}")
 DOWNLOAD = re.compile(r"([0-9a-f]{64})\.(part|json)")
