@@ -115,3 +115,11 @@ td:nth-child(2), td:last-child { color: var(--muted); }
   font: inherit;
   cursor: pointer;
 }
+
+.studio-summary { margin-block: 28px; }
+.studio-summary > p { font-size: .9rem; }
+.studio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 12px; }
+.studio-card { padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--panel); }
+.studio-card h3, .studio-card p { margin: 0; }
+.studio-card strong { color: var(--mint); font-size: 1.35rem; }
+.studio-card progress { margin-top: 8px; height: 6px; }
