@@ -6,7 +6,7 @@
 <meta name="description" content="Русские озвучки для Steam Deck с Game Voiceovers">
 <title>Game Voiceovers для Steam Deck</title>
 <link rel="stylesheet" href="site.css">
-
+<script src="preview.js" defer></script>
 </head>
 <body>
 <header class="nav shell"><a class="brand" href="./">Game Voiceovers</a><nav aria-label="Разделы"><a href="progress/">Прогресс</a><a href="https://github.com/WeslyG/decky-plugin-games-translation">GitHub ↗</a></nav></header>
@@ -16,7 +16,7 @@
 <h1>Русские озвучки<br>на Steam Deck</h1>
 <p class="lede">Проверяйте наличие озвучки на странице игры в библиотеке Steam. Выберите версию, установите её и при необходимости верните оригинальные файлы из меню Decky.</p>
 <div class="actions"><a class="button" href="progress/">Посмотреть прогресс ↗</a><a class="secondary" href="https://github.com/WeslyG/decky-plugin-games-translation/tree/master">Код плагина</a></div></div>
-<figure><a href="https://raw.githubusercontent.com/WeslyG/decky-plugin-games-translation/master/screenshots/05-library-installed.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/WeslyG/decky-plugin-games-translation/master/screenshots/05-library-installed.png" alt="Озвучка установлена, плашка со студией и версией рядом с кнопкой запуска" fetchpriority="high" width="960" height="540"></a><figcaption>Статус озвучки на странице игры</figcaption></figure>
+<figure><a href="https://raw.githubusercontent.com/WeslyG/decky-plugin-games-translation/master/screenshots/05-library-installed.png" data-preview><img src="https://raw.githubusercontent.com/WeslyG/decky-plugin-games-translation/master/screenshots/05-library-installed.png" alt="Озвучка установлена, плашка со студией и версией рядом с кнопкой запуска" fetchpriority="high" width="960" height="540"></a><figcaption>Статус озвучки на странице игры</figcaption></figure>
 </section>
 <section class="panel progress-panel" aria-labelledby="project-progress">
 <div><h2 id="project-progress">Прогресс подготовки</h2><p>Доля игр Steam из очереди, для которых собран полный ZIP.</p></div>
@@ -32,9 +32,13 @@
 <article><h3>Управляйте озвучками</h3><p>Меню Decky показывает установленные пакеты. Удаление требует подтверждения и восстанавливает заменённые файлы.</p></article>
 </div>
 <div class="shots">
-<figure><a href="https://raw.githubusercontent.com/WeslyG/decky-plugin-games-translation/master/screenshots/03-network-install.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/WeslyG/decky-plugin-games-translation/master/screenshots/03-network-install.png" alt="Окно загрузки озвучки с кнопкой паузы" loading="lazy" width="960" height="540"></a><figcaption>Ход загрузки</figcaption></figure>
-<figure><a href="https://raw.githubusercontent.com/WeslyG/decky-plugin-games-translation/master/screenshots/06-installed-manager.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/WeslyG/decky-plugin-games-translation/master/screenshots/06-installed-manager.png" alt="Список установленных озвучек в меню Decky" loading="lazy" width="960" height="540"></a><figcaption>Менеджер озвучек</figcaption></figure>
+<figure><a href="https://raw.githubusercontent.com/WeslyG/decky-plugin-games-translation/master/screenshots/03-network-install.png" data-preview><img src="https://raw.githubusercontent.com/WeslyG/decky-plugin-games-translation/master/screenshots/03-network-install.png" alt="Окно загрузки озвучки с кнопкой паузы" loading="lazy" width="960" height="540"></a><figcaption>Ход загрузки</figcaption></figure>
+<figure><a href="https://raw.githubusercontent.com/WeslyG/decky-plugin-games-translation/master/screenshots/06-installed-manager.png" data-preview><img src="https://raw.githubusercontent.com/WeslyG/decky-plugin-games-translation/master/screenshots/06-installed-manager.png" alt="Список установленных озвучек в меню Decky" loading="lazy" width="960" height="540"></a><figcaption>Менеджер озвучек</figcaption></figure>
 </div></section>
 </main><footer class="shell"><a href="https://github.com/WeslyG/decky-plugin-games-translation/tree/master">Исходный код на GitHub ↗</a></footer>
+<dialog id="screenshot-preview" class="screenshot-preview" aria-label="Просмотр скриншота">
+  <form method="dialog"><button autofocus>Закрыть</button></form>
+  <img alt="">
+</dialog>
 </body>
 </html>

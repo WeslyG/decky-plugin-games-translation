@@ -83,3 +83,35 @@ td:nth-child(2), td:last-child { color: var(--muted); }
 @media (max-width: 370px) {
   .nav { align-items: flex-start; flex-direction: column; justify-content: center; }
 }
+
+.screenshot-preview {
+  box-sizing: border-box;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 44px 16px;
+  overflow: auto;
+}
+.screenshot-preview[open] { display: grid; place-items: center; }
+.screenshot-preview::backdrop { background: #050809ed; }
+.screenshot-preview img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 88px);
+  aspect-ratio: auto;
+}
+.screenshot-preview form { position: absolute; top: 8px; right: 12px; }
+.screenshot-preview button {
+  padding: .35rem .65rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
